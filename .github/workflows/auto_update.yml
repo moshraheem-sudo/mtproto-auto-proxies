@@ -38,6 +38,10 @@ jobs:
         run: |
           python scraper.py
 
+      - name: Test Proxy Health Filter
+        run: |
+          python -m unittest discover -s tests -p "test_*.py"
+
       - name: Validate Proxy Feeds
         run: |
           python -c "import scraper; files=['proxies.txt','verified.txt','stable.txt','best.txt']; lines={f:[x.strip() for x in open(f,encoding='utf-8') if x.strip()] for f in files}; assert all(lines[f] for f in files), 'A proxy feed is empty'; assert all(scraper.parse_proxy_params(x) for f in files for x in lines[f]), 'A proxy feed contains an invalid link'; assert all(len({scraper.parse_proxy_params(x) for x in lines[f]}) == len(lines[f]) for f in files), 'A proxy feed contains duplicates'"

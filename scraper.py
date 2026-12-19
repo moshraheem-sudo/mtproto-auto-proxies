@@ -11,18 +11,26 @@ Supported extraction mechanisms:
 4. Multi-page traversal with ?before= pagination
 """
 
-import sys
+import asyncio
+import base64
+import hashlib
 import os
 import re
+import sys
+import time
 import urllib.parse
 from datetime import datetime
 
 try:
     import requests
     from bs4 import BeautifulSoup
+    from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
 except ImportError:
     requests = None
     BeautifulSoup = None
+    Cipher = None
+    algorithms = None
+    modes = None
 
 BASE_CHANNEL_URL = "https://t.me/s/ProxyMTProto"
 OUTPUT_FILE = "proxies.txt"
@@ -295,15 +303,125 @@ def write_proxy_file(filename: str, proxies):
             seen.add(key)
             combined.append(proxy)
 
-    if combined:
-        with open(filename, 'w', encoding='utf-8') as f:
-            for proxy in combined:
-                f.write(proxy + '\n')
-        print(f"Successfully saved {len(combined)} deduplicated proxies to {filename}.")
-        return True
+    with open(filename, 'w', encoding='utf-8') as f:
+        for proxy in combined:
+            f.write(proxy + '\n')
+    print(f"Successfully saved {len(combined)} deduplicated proxies to {filename}.")
+    return True
 
-    print(f"Warning: no valid proxies available for {filename}; leaving it unchanged.")
-    return False
+
+def _secret_bytes(secret: str) -> bytes:
+    value = secret.lower()
+    if value.startswith(('ee', 'dd')):
+        value = value[2:]
+    try:
+        decoded = bytes.fromhex(value)
+    except ValueError:
+        value += '=' * (-len(value) % 4)
+        decoded = base64.b64decode(value)
+    if len(decoded) < 16:
+        raise ValueError("MTProxy secret is shorter than 16 bytes")
+    return decoded[:16]
+
+
+def build_mtproxy_header(secret: str, dc_id: int = 2) -> bytes:
+    """Builds the 64-byte MTProxy obfuscated handshake header."""
+    secret_bytes = _secret_bytes(secret)
+    tag = b'\xdd\xdd\xdd\xdd' if secret.lower().startswith('dd') else b'\xef' * 4
+    keywords = (b'PVrG', b'GET ', b'POST', b'\xee\xee\xee\xee')
+
+    while True:
+        nonce = bytearray(os.urandom(64))
+        if (
+            nonce[0] != 0xef
+            and nonce[:4] not in keywords
+            and nonce[4:8] != b'\0\0\0\0'
+        ):
+            break
+
+    nonce[56:60] = tag
+    nonce[60:62] = dc_id.to_bytes(2, 'little', signed=True)
+    encrypt_key = hashlib.sha256(bytes(nonce[8:40]) + secret_bytes).digest()
+    encrypt_iv = bytes(nonce[40:56])
+    encryptor = Cipher(
+        algorithms.AES(encrypt_key),
+        modes.CTR(encrypt_iv),
+    ).encryptor()
+    nonce[56:64] = encryptor.update(bytes(nonce))[56:64]
+    return bytes(nonce)
+
+
+async def probe_proxy(
+    proxy: tuple[str, int, str],
+    timeout: float = 2.0,
+) -> float | None:
+    """Returns handshake latency, or None when the MTProxy endpoint is dead."""
+    started = time.perf_counter()
+    writer = None
+    try:
+        reader, writer = await asyncio.wait_for(
+            asyncio.open_connection(proxy[0], proxy[1]),
+            timeout=timeout,
+        )
+        writer.write(build_mtproxy_header(proxy[2]))
+        await writer.drain()
+        try:
+            response = await asyncio.wait_for(reader.read(64), timeout=0.5)
+        except asyncio.TimeoutError:
+            response = b'\0'
+        if response == b'':
+            return None
+        return time.perf_counter() - started
+    except (OSError, ValueError, asyncio.TimeoutError):
+        return None
+    finally:
+        if writer is not None:
+            writer.transport.abort()
+
+
+async def filter_proxy_links(
+    proxies,
+    *,
+    timeout: float = 2.0,
+    attempts: int = 3,
+    concurrency: int = 200,
+) -> tuple[list[str], list[str], list[str]]:
+    """Classifies links as active, unstable, or dead using repeated handshakes."""
+    if attempts < 1:
+        raise ValueError("attempts must be at least 1")
+
+    unique = []
+    seen = set()
+    for proxy in proxies:
+        key = parse_proxy_params(proxy)
+        if key and key not in seen:
+            seen.add(key)
+            unique.append((proxy, (key[0], int(key[1]), key[2])))
+
+    semaphore = asyncio.Semaphore(concurrency)
+
+    async def check(link_and_proxy):
+        link, proxy = link_and_proxy
+        async with semaphore:
+            latencies = await asyncio.gather(
+                *(probe_proxy(proxy, timeout) for _ in range(attempts))
+            )
+        successes = sum(latency is not None for latency in latencies)
+        if successes >= (attempts // 2) + 1:
+            return link, 'active'
+        if successes:
+            return link, 'unstable'
+        return link, 'dead'
+
+    results = await asyncio.gather(*(check(item) for item in unique))
+    active = [link for link, status in results if status == 'active']
+    unstable = [link for link, status in results if status == 'unstable']
+    dead = [link for link, status in results if status == 'dead']
+    print(
+        f"Proxy health: {len(active)} active, "
+        f"{len(unstable)} unstable, {len(dead)} dead."
+    )
+    return active, unstable, dead
 
 def main():
     new_proxies = scrape_channel()
@@ -337,22 +455,25 @@ def main():
             seen.add(key)
             combined.append(p)
 
-    write_proxy_file(OUTPUT_FILE, combined)
+    active, unstable, _ = asyncio.run(filter_proxy_links(combined))
+    live = active + unstable
+    live_keys = {parse_proxy_params(proxy) for proxy in live}
+    write_proxy_file(OUTPUT_FILE, live)
 
     # Keep source-specific feeds for consumers that require a verified or stable
     # bridge rather than a broad, mixed candidate list.
-    write_proxy_file(
-        VERIFIED_OUTPUT_FILE,
-        source_feeds.get("iwizard7 working", []),
-    )
-    write_proxy_file(
-        STABLE_OUTPUT_FILE,
-        source_feeds.get("iwizard7 stable", []),
-    )
-    write_proxy_file(
-        BEST_OUTPUT_FILE,
-        source_feeds.get("iwizard7 best", []),
-    )
+    for filename, source_name in (
+        (VERIFIED_OUTPUT_FILE, "iwizard7 working"),
+        (STABLE_OUTPUT_FILE, "iwizard7 stable"),
+        (BEST_OUTPUT_FILE, "iwizard7 best"),
+    ):
+        source_links = source_feeds.get(source_name, [])
+        filtered = [
+            proxy
+            for proxy in source_links
+            if parse_proxy_params(proxy) in live_keys
+        ]
+        write_proxy_file(filename, filtered)
 
 if __name__ == '__main__':
     main()
