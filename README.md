@@ -3,7 +3,7 @@
 **المستودع الرسمي:** [moshraheem-sudo/mtproto-auto-proxies](https://github.com/moshraheem-sudo/mtproto-auto-proxies)  
 **المطور:** محمد شهيد الاعاجيبي (Mohammed Shaheed Al-Aajeebi)  
 **المصدر المباشر:** قناة تليجرام العالمية [ProxyMTProto](https://t.me/s/ProxyMTProto) عبر المعاينة السحابية `/s/`  
-**دورية التحديث:** سحابياً كل ساعتين عبر GitHub Actions  
+**دورية التحديث:** سحابياً كل خمس دقائق عبر GitHub Actions  
 
 ---
 
@@ -17,7 +17,7 @@
 ### 🌟 أبرز المميزات:
 1. **جلب مستمر لأحدث 50+ سيرفر واقعي:** الخوارزمية تتنقل عبر الصفحات السابقة `?before=` وتضمن استخراج أكثر من 50 سيرفر جديد دون إهمال.
 2. **استخراج متقدم للمفاتيح:** قراءة البيانات المنظمة (`Server:`, `Port:`, `Secret:`) والروابط المباشرة وأزرار الاتصال التفاعلية.
-3. **تحديث تلقائي كل ساعتين:** يتم تشغيل المهام المجدولة تلقائياً وتحديث ملف `proxies.txt` فور توفر بروكسيات جديدة.
+3. **تحديث تلقائي كل خمس دقائق:** يتم تشغيل المهام المجدولة تلقائياً وتحديث ملف `proxies.txt` فور توفر بروكسيات جديدة.
 4. **تكامل متقدم مع تطبيق سطح المكتب:** يغذي مباشرة تطبيق [MTProxy Desk](https://github.com/moshraheem-sudo/MTProxy-Desk) كمصدر ثانوي متوازي وموثوق مع التكرار الصفري (Deduplication).
 
 ---
@@ -33,7 +33,7 @@ https://raw.githubusercontent.com/moshraheem-sudo/mtproto-auto-proxies/main/prox
 
 ## 🇬🇧 English Overview
 
-**MTProto Auto Proxies** is a high-performance automated Telegram MTProto proxy scraper running on GitHub Actions. It scrapes live MTProto proxy servers from [ProxyMTProto](https://t.me/s/ProxyMTProto) every 2 hours and publishes clean, deduplicated feeds.
+**MTProto Auto Proxies** is a high-performance automated Telegram MTProto proxy scraper running on GitHub Actions. It scrapes live MTProto proxy servers from [ProxyMTProto](https://t.me/s/ProxyMTProto) every 5 minutes and publishes clean, deduplicated feeds.
 
 ### Key Specifications:
 - **Cloud Runner Bypass:** Solves ISP censorship in regions where `t.me` is blocked (e.g. Iraq) by running the scraper in the cloud and publishing via GitHub Raw.
