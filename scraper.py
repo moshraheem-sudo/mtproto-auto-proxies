@@ -28,16 +28,48 @@ BASE_CHANNEL_URL = "https://t.me/s/ProxyMTProto"
 OUTPUT_FILE = "proxies.txt"
 SOURCE_FEEDS = (
     (
-        "SoliSpirit verified",
-        "https://raw.githubusercontent.com/SoliSpirit/mtproto/master/verified.txt",
+        "tgmtproxy",
+        "https://tgmtproxy.github.io/mtproxy/proxies.txt",
+    ),
+    (
+        "shablin",
+        "https://raw.githubusercontent.com/shablin/mtproto-proxy/main/data/valid_proxy.txt",
+    ),
+    (
+        "ALIILAPRO",
+        "https://raw.githubusercontent.com/ALIILAPRO/MTProtoProxy/main/mtproto.txt",
     ),
     (
         "SoliSpirit all",
         "https://raw.githubusercontent.com/SoliSpirit/mtproto/master/all_proxies.txt",
     ),
     (
-        "ALIILAPRO",
-        "https://raw.githubusercontent.com/ALIILAPRO/MTProtoProxy/main/mtproto.txt",
+        "whoahaow",
+        "https://raw.githubusercontent.com/whoahaow/rjsxrd/main/source/config/tg_proxies.txt",
+    ),
+    (
+        "kort0881",
+        "https://raw.githubusercontent.com/kort0881/telegram-proxy-collector/main/verified/proxy_links_tme_clean.txt",
+    ),
+    (
+        "Surfboardv2ray",
+        "https://raw.githubusercontent.com/Surfboardv2ray/TGProto/main/proxies.txt",
+    ),
+    (
+        "V2RAYCONFIGSPOOL",
+        "https://raw.githubusercontent.com/V2RAYCONFIGSPOOL/TELEGRAM_PROXY_SUB/main/telegram_proxy_no5.txt",
+    ),
+    (
+        "pengvench",
+        "https://raw.githubusercontent.com/pengvench/MTProxyAutoSwitch/main/list/all_list.txt",
+    ),
+    (
+        "tgproxy.l1979",
+        "https://tgproxy.l1979.ru/proxies.txt",
+    ),
+    (
+        "SoliSpirit verified",
+        "https://raw.githubusercontent.com/SoliSpirit/mtproto/master/verified.txt",
     ),
 )
 
