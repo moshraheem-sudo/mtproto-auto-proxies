@@ -2,12 +2,15 @@ name: Auto-Update MTProto Proxies
 
 on:
   schedule:
-    # Run automatically every 2 hours
-    - cron: '0 */2 * * *'
+    - cron: '*/5 * * * *'
   workflow_dispatch:
 
 permissions:
   contents: write
+
+concurrency:
+  group: mtproto-source-update
+  cancel-in-progress: false
 
 jobs:
   scrape-and-update:
