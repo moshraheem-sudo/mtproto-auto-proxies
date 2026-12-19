@@ -10,6 +10,14 @@ class ProxyHealthFilterTests(unittest.TestCase):
         header = scraper.build_mtproxy_header("fe" + "01" * 16)
         self.assertEqual(len(header), 64)
 
+    def test_parse_proxy_params_rejects_invalid_port(self):
+        self.assertIsNone(
+            scraper.parse_proxy_params(
+                "tg://proxy?server=example.com&port=65536&secret=fe"
+                + "01" * 16
+            )
+        )
+
     def test_filter_proxy_links_classifies_health(self):
         async def active_handler(reader, writer):
             await reader.readexactly(64)

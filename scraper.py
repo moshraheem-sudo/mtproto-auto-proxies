@@ -156,8 +156,13 @@ def parse_proxy_params(url: str):
         server = clean_host(raw_server)
         port = qs.get('port', [''])[0].strip()
         secret = qs.get('secret', [''])[0].strip()
-        if server and port and secret:
-            return (server, port, secret)
+        port_number = int(port)
+        if (
+            server
+            and secret
+            and 1 <= port_number <= 65535
+        ):
+            return (server, str(port_number), secret)
     except Exception:
         pass
     return None
@@ -372,7 +377,7 @@ async def probe_proxy(
         if response == b'':
             return None
         return time.perf_counter() - started
-    except (OSError, ValueError, asyncio.TimeoutError):
+    except (OSError, OverflowError, ValueError, asyncio.TimeoutError):
         return None
     finally:
         if writer is not None:
