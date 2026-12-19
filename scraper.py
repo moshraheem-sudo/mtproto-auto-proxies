@@ -26,6 +26,20 @@ except ImportError:
 
 BASE_CHANNEL_URL = "https://t.me/s/ProxyMTProto"
 OUTPUT_FILE = "proxies.txt"
+SOURCE_FEEDS = (
+    (
+        "SoliSpirit verified",
+        "https://raw.githubusercontent.com/SoliSpirit/mtproto/master/verified.txt",
+    ),
+    (
+        "SoliSpirit all",
+        "https://raw.githubusercontent.com/SoliSpirit/mtproto/master/all_proxies.txt",
+    ),
+    (
+        "ALIILAPRO",
+        "https://raw.githubusercontent.com/ALIILAPRO/MTProtoProxy/main/mtproto.txt",
+    ),
+)
 
 # 1. Direct proxy link regex
 PROXY_LINK_REGEX = re.compile(
@@ -174,8 +188,34 @@ def scrape_channel(channel_url=BASE_CHANNEL_URL, min_proxies=50, max_pages=8):
     print(f"Scraping completed. Found {len(proxies_found)} unique fresh proxies across pages.")
     return proxies_found
 
+def extract_proxy_links(text: str):
+    """Extracts canonical proxy links from a raw text feed."""
+    return [match.strip() for match in PROXY_LINK_REGEX.findall(text)]
+
+def fetch_source_feeds():
+    """Fetches proxy links from the configured external raw feeds."""
+    headers = {
+        'User-Agent': 'mtproto-auto-proxies/1.0',
+        'Accept': 'text/plain,text/html;q=0.9,*/*;q=0.8',
+    }
+    proxies_found = []
+
+    for source_name, source_url in SOURCE_FEEDS:
+        print(f"Fetching source feed '{source_name}' from: {source_url}")
+        text = fetch_page(source_url, headers)
+        if not text:
+            print(f"Warning: source feed '{source_name}' returned no data.")
+            continue
+
+        links = extract_proxy_links(text)
+        proxies_found.extend(links)
+        print(f"Source feed '{source_name}' yielded {len(links)} proxy links.")
+
+    return proxies_found
+
 def main():
     new_proxies = scrape_channel()
+    source_proxies = fetch_source_feeds()
 
     # Load existing proxies to merge
     existing = []
@@ -186,8 +226,8 @@ def main():
     combined = []
     seen = set()
 
-    # New proxies first (freshest)
-    for p in new_proxies:
+    # Fresh channel proxies first, then external source feeds
+    for p in new_proxies + source_proxies:
         key = parse_proxy_params(p)
         if key and key not in seen:
             seen.add(key)
