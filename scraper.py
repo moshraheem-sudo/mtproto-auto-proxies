@@ -26,7 +26,26 @@ except ImportError:
 
 BASE_CHANNEL_URL = "https://t.me/s/ProxyMTProto"
 OUTPUT_FILE = "proxies.txt"
+VERIFIED_OUTPUT_FILE = "verified.txt"
+STABLE_OUTPUT_FILE = "stable.txt"
+BEST_OUTPUT_FILE = "best.txt"
 SOURCE_FEEDS = (
+    (
+        "iwizard7 working",
+        "https://iwizard7.github.io/MTProxy_list/working.txt",
+    ),
+    (
+        "iwizard7 stable",
+        "https://iwizard7.github.io/MTProxy_list/stable.txt",
+    ),
+    (
+        "iwizard7 best",
+        "https://iwizard7.github.io/MTProxy_list/best.txt",
+    ),
+    (
+        "iwizard7 all",
+        "https://iwizard7.github.io/MTProxy_list/all.txt",
+    ),
     (
         "tgmtproxy",
         "https://tgmtproxy.github.io/mtproxy/proxies.txt",
@@ -230,7 +249,7 @@ def fetch_source_feeds():
         'User-Agent': 'mtproto-auto-proxies/1.0',
         'Accept': 'text/plain,text/html;q=0.9,*/*;q=0.8',
     }
-    proxies_found = []
+    feeds = {}
 
     for source_name, source_url in SOURCE_FEEDS:
         print(f"Fetching source feed '{source_name}' from: {source_url}")
@@ -240,14 +259,40 @@ def fetch_source_feeds():
             continue
 
         links = extract_proxy_links(text)
-        proxies_found.extend(links)
+        feeds[source_name] = links
         print(f"Source feed '{source_name}' yielded {len(links)} proxy links.")
 
-    return proxies_found
+    return feeds
+
+def write_proxy_file(filename: str, proxies):
+    """Writes a deduplicated, validated proxy list."""
+    combined = []
+    seen = set()
+
+    for proxy in proxies:
+        key = parse_proxy_params(proxy)
+        if key and key not in seen:
+            seen.add(key)
+            combined.append(proxy)
+
+    if combined:
+        with open(filename, 'w', encoding='utf-8') as f:
+            for proxy in combined:
+                f.write(proxy + '\n')
+        print(f"Successfully saved {len(combined)} deduplicated proxies to {filename}.")
+        return True
+
+    print(f"Warning: no valid proxies available for {filename}; leaving it unchanged.")
+    return False
 
 def main():
     new_proxies = scrape_channel()
-    source_proxies = fetch_source_feeds()
+    source_feeds = fetch_source_feeds()
+    source_proxies = [
+        proxy
+        for links in source_feeds.values()
+        for proxy in links
+    ]
 
     # Load existing proxies to merge
     existing = []
@@ -272,13 +317,22 @@ def main():
             seen.add(key)
             combined.append(p)
 
-    if combined:
-        with open(OUTPUT_FILE, 'w', encoding='utf-8') as f:
-            for p in combined:
-                f.write(p + '\n')
-        print(f"Successfully saved {len(combined)} deduplicated proxies to {OUTPUT_FILE}.")
-    else:
-        print("No proxies available to save.")
+    write_proxy_file(OUTPUT_FILE, combined)
+
+    # Keep source-specific feeds for consumers that require a verified or stable
+    # bridge rather than a broad, mixed candidate list.
+    write_proxy_file(
+        VERIFIED_OUTPUT_FILE,
+        source_feeds.get("iwizard7 working", []),
+    )
+    write_proxy_file(
+        STABLE_OUTPUT_FILE,
+        source_feeds.get("iwizard7 stable", []),
+    )
+    write_proxy_file(
+        BEST_OUTPUT_FILE,
+        source_feeds.get("iwizard7 best", []),
+    )
 
 if __name__ == '__main__':
     main()

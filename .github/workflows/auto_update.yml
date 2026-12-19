@@ -38,11 +38,15 @@ jobs:
         run: |
           python scraper.py
 
+      - name: Validate Proxy Feeds
+        run: |
+          python -c "import scraper; files=['proxies.txt','verified.txt','stable.txt','best.txt']; lines={f:[x.strip() for x in open(f,encoding='utf-8') if x.strip()] for f in files}; assert all(lines[f] for f in files), 'A proxy feed is empty'; assert all(scraper.parse_proxy_params(x) for f in files for x in lines[f]), 'A proxy feed contains an invalid link'; assert all(len({scraper.parse_proxy_params(x) for x in lines[f]}) == len(lines[f]) for f in files), 'A proxy feed contains duplicates'"
+
       - name: Commit and Push Updates
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          git add proxies.txt
+          git add proxies.txt verified.txt stable.txt best.txt
           if git diff --staged --quiet; then
             echo "No new proxy changes detected. Skipping commit."
           else
