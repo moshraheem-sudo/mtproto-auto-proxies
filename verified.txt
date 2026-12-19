@@ -65,6 +65,7 @@ tg://proxy?server=5.178.109.194&port=30525&secret=dd2f92dff68b1c2c6bcf5026813716
 tg://proxy?server=82.22.40.157&port=443&secret=bee9e1dfa688087f34f9418a01800220
 tg://proxy?server=server63.esantion.info&port=2020&secret=00000000000000000000000000000000
 tg://proxy?server=185.99.135.31&port=4430&secret=ee6f5287d83bff30ca701993886bb4acd67777772e636c6f7564666c6172652e636f6d
+tg://proxy?server=201.51.25.214&port=443&secret=eeaefff5eff19784d7ccdc3da4e3f746f572323438302e7275
 tg://proxy?server=5.222.26.187&port=8443&secret=dd104462821249bd7ac519130220c25d09
 tg://proxy?server=85.133.219.35&port=8443&secret=104462821249bd7ac519130220c25d09
 tg://proxy?server=65.21.227.204&port=443&secret=dd79e7010200010007f0030386e24c3add
@@ -94,21 +95,17 @@ tg://proxy?server=79.137.196.223&port=8443&secret=eeeeacd334a255675ccc880cb6b8c9
 tg://proxy?server=www.prxtg.top&port=443&secret=ee4274afdce63c4c3a2b341bad09220a047777772e70727874672e746f70
 tg://proxy?server=pr.sincevidaokthen.co.uk&port=443&secret=ede6397df0e9f9e084513bc792cc4250
 tg://proxy?server=79.137.196.223&port=20443&secret=ee19cebd24e6780701cc9839053c6da7677777772e636c6f7564666c6172652e636f6d
-tg://proxy?server=mt5.telehelp.one&port=443&secret=eecdd44ace463aa631c24cfdd953e7c5c36d74352e74656c6568656c702e6f6e65
 tg://proxy?server=31.77.138.188&port=443&secret=ee980ee0d4b2127251ac810ac0c99d808a72752d63646e2d63616368652e636f6d
 tg://proxy?server=85.133.199.88&port=8443&secret=104462821249bd7ac519130220c25d09
 tg://proxy?server=hide.sincevidaokthen.co.uk&port=443&secret=15b83ef5e77d275f178d060abf6abeca
 tg://proxy?server=mobile.prxtg.top&port=443&secret=ee8ae40a2aa7554a058f3340b6449e4e666d6f62696c652e70727874672e746f70
-tg://proxy?server=oasissapphire.brenktech.com&port=8443&secret=ee801b67c6a7ac77c031e32ba25b8381006f6173697373617070686972652e6272656e6b746563682e636f6d
-tg://proxy?server=oak.corvellane.com&port=8443&secret=ee526aa6277458ca6e1d686996ce56d2136f616b2e636f7276656c6c616e652e636f6d
-tg://proxy?server=mosshoney.ashwren.xyz&port=8443&secret=ee801b67c6a7ac77c031e32ba25b838100706574726f766963682e7275
-tg://proxy?server=crest.ashwren.xyz&port=8443&secret=ee786a515d6869b7b08befd1e6e78fe60c786170692e6f7a6f6e2e7275
 tg://proxy?server=85.133.196.25&port=8443&secret=104462821249bd7ac519130220c25d09
 tg://proxy?server=mistbrook.valencaroast.com&port=8443&secret=eec8c59c69280e0bb57e5f4e90cbf7c8766d69737462726f6f6b2e76616c656e6361726f6173742e636f6d
 tg://proxy?server=baypath.valencaroast.com&port=8443&secret=eec8c59c69280e0bb57e5f4e90cbf7c876626179706174682e76616c656e6361726f6173742e636f6d
 tg://proxy?server=62.60.184.13&port=8880&secret=104462821249bd7ac519130220c25d09
 tg://proxy?server=pinepath.paperteapot.com&port=8443&secret=ee8e1c710afb4e07e6d6baed0c8c2881a170696e65706174682e7061706572746561706f742e636f6d
 tg://proxy?server=85.133.196.10&port=8443&secret=104462821249bd7ac519130220c25d09
+tg://proxy?server=media.davay.click&port=443&secret=ee06dfdbdf271bab18c6b606484c237384796b696d612e64617661792e636c69636b
 tg://proxy?server=proxtstar.live&port=443&secret=eeec15a78c3842e866c302c8526175a68c7975672d6c696e6b2e7275
 tg://proxy?server=176.98.181.232&port=444&secret=bbadf65cfea24fd89cdb7a158f04be41
 tg://proxy?server=ultraproxy.shop&port=443&secret=eeec15a78c3842e866c302c8526175a68c7975672d6c696e6b2e7275
@@ -117,6 +114,7 @@ tg://proxy?server=79.137.196.223&port=4443&secret=eeee4026e99e99216664b0cb156da6
 tg://proxy?server=79.137.196.223&port=2053&secret=eeee1701dff011da0ee1313d584fc565187777772e636c6f7564666c6172652e636f6d
 tg://proxy?server=freeconnect.lol&port=443&secret=eeec15a78c3842e866c302c8526175a68c7975672d6c696e6b2e7275
 tg://proxy?server=79.137.196.223&port=9443&secret=eeeed3431eaef666469f9beb5286a544d96f7777772e636c6f7564666c6172652e636f6d
+tg://proxy?server=aaa.pikov.online&port=443&secret=eef5e5f9cdd1221f3e3664ab39ee24a8186161612e70696b6f762e6f6e6c696e65
 tg://proxy?server=62.60.184.24&port=8880&secret=104462821249bd7ac519130220c25d09
 tg://proxy?server=62.60.184.19&port=8880&secret=104462821249bd7ac519130220c25d09
 tg://proxy?server=kvas.kemerovo.online&port=8443&secret=ee888877776666555544443333222211117474322e6d79726b612e6469676974616c
@@ -134,4 +132,5 @@ tg://proxy?server=79.137.196.223&port=1443&secret=eeee52288a1c9bf20ef3423488f841
 tg://proxy?server=89.22.238.176&port=443&secret=dd5b0c39b910b34d85004e39e29d7399b7
 tg://proxy?server=matrixxx.wtf&port=443&secret=ee9250b2b65b8921d01a306376fc2dd2ca6d617472697878782e777466
 tg://proxy?server=79.137.196.223&port=16443&secret=ee64cb94437cedd507cf9c4d83fbc229287777772e636c6f7564666c6172652e636f6d
+tg://proxy?server=media.mkim.click&port=443&secret=ee2dfa3526fc70b7abd7a09eade6ccea1f61732e6d6b696d2e636c69636b
 tg://proxy?server=awd.subaru-volga.com&port=443&secret=ee54701e1686de96a44721501a7bee9e4c6c796e657474652e6d79726b612e6469676974616c
