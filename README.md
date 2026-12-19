@@ -2,14 +2,14 @@
 
 **المستودع الرسمي:** [moshraheem-sudo/mtproto-auto-proxies](https://github.com/moshraheem-sudo/mtproto-auto-proxies)  
 **المطور:** محمد شهيد الاعاجيبي (Mohammed Shaheed Al-Aajeebi)  
-**المصادر المباشرة:** قناة تليجرام العالمية [ProxyMTProto](https://t.me/s/ProxyMTProto)، وقوائم [iWizard/MTProxy_list](https://github.com/iwizard7/MTProxy_list) المُتحقّق منها، وتغذيات `tgmtproxy` و`shablin` و`ALIILAPRO` و`SoliSpirit` و`whoahaow` و`kort0881` و`Surfboardv2ray` و`V2RAYCONFIGSPOOL` و`pengvench` و`tgproxy.l1979`
+**المصادر المباشرة:** قناة تليجرام العالمية [ProxyMTProto](https://t.me/s/ProxyMTProto)، وقوائم [iWizard/MTProxy_list](https://github.com/iwizard7/MTProxy_list) المُتحقّق منها، وتغذيات `dubblebyte` و`zakky8` و`tgmtproxy` و`shablin` و`ALIILAPRO` و`SoliSpirit` و`whoahaow` و`kort0881` و`Surfboardv2ray` و`V2RAYCONFIGSPOOL` و`pengvench` و`tgproxy.l1979`
 **دورية التحديث:** سحابياً كل عشر دقائق عبر GitHub Actions  
 
 ---
 
 ## 🇸🇦 نبذة عن المستودع (العربية)
 
-مستودع أوتوماتيكي سحابي لجلب واستخراج أحدث وأسرع بروكسيات تيليجرام **MTProto** الحية والواقعية من قناة `ProxyMTProto` الرسمية ومن تغذيات خام مباشرة. يستخدم iWizard فحص اتصال MTProto حقيقياً، لذا يمكن الاعتماد على `verified.txt` كجسر فعلي عند حظر التطبيقات، مع استخدام `stable.txt` و`best.txt` للخيارات الأكثر ثباتاً.
+مستودع أوتوماتيكي سحابي لجلب واستخراج أحدث وأسرع بروكسيات تيليجرام **MTProto** الحية والواقعية من قناة `ProxyMTProto` الرسمية ومن تغذيات خام مباشرة. يستخدم iWizard فحص اتصال MTProto حقيقياً، لذا يمكن الاعتماد على `verified.txt` كجسر فعلي عند حظر التطبيقات، مع استخدام `stable.txt` و`best.txt` للخيارات الأكثر ثباتاً. كما يدمج مستودع `dubblebyte` وقوائم `zakky8` المخصصة لمقاومة الرقابة.
 
 ### 🛡️ حل مشكلة حظر تيليجرام في العراق والشرق الأوسط:
 نظراً لحظر نطاقات `t.me` لدى أغلب مزودي خدمة الإنترنت المحليين في العراق، تعمل **خوادم GitHub Actions في السحابة الدولية** كجسر آمن؛ حيث تقوم بسحب البروكسيات من تليجرام في بيئة مفتوحة عالمياً، وتصفيتها وحفظها في هذا المستودع كملف نصي خام `proxies.txt`، مما يتيح لكافة المستخدمين والبرامج في العراق الوصول الفوري للبروكسيات وتحديثها دون أي حظر أو انقطاع!

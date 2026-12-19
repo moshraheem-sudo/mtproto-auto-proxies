@@ -31,6 +31,26 @@ STABLE_OUTPUT_FILE = "stable.txt"
 BEST_OUTPUT_FILE = "best.txt"
 SOURCE_FEEDS = (
     (
+        "dubblebyte all",
+        "https://raw.githubusercontent.com/dubblebyte/free-mtproto-proxies/main/all_proxies.txt",
+    ),
+    (
+        "dubblebyte json",
+        "https://raw.githubusercontent.com/dubblebyte/free-mtproto-proxies/main/proxies.json",
+    ),
+    (
+        "zakky8 all",
+        "https://zakky8.github.io/mtproto-proxy-pro/all_proxies.txt",
+    ),
+    (
+        "zakky8 json",
+        "https://zakky8.github.io/mtproto-proxy-pro/proxies.json",
+    ),
+    (
+        "zakky8 censorship resistant",
+        "https://zakky8.github.io/mtproto-proxy-pro/censorship_resistant.txt",
+    ),
+    (
         "iwizard7 working",
         "https://iwizard7.github.io/MTProxy_list/working.txt",
     ),
