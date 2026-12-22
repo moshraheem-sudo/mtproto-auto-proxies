@@ -7,7 +7,6 @@ tg://proxy?server=194.77.220.206&port=2096&secret=dd0c54ef4e88ffba2e14c710caeddb
 tg://proxy?server=62.60.223.70&port=8080&secret=104462821249bd7ac519130220c25d09
 tg://proxy?server=85.133.224.138&port=8443&secret=104462821249bd7ac519130220c25d09
 tg://proxy?server=85.133.224.137&port=8443&secret=104462821249bd7ac519130220c25d09
-tg://proxy?server=www.afusbansdkfi.info&port=8081&secret=104462821249bd7ac519130220c25d09
 tg://proxy?server=62.60.223.65&port=8080&secret=104462821249bd7ac519130220c25d09
 tg://proxy?server=62.60.223.55&port=8080&secret=104462821249bd7ac519130220c25d09
 tg://proxy?server=85.133.196.45&port=8443&secret=104462821249bd7ac519130220c25d09
