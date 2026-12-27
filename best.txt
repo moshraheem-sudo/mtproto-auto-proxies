@@ -10,6 +10,7 @@ tg://proxy?server=2.27.243.130&port=7443&secret=79e344818749bd7ac519130220c25d09
 tg://proxy?server=62.60.223.40&port=8080&secret=104462821249bd7ac519130220c25d09
 tg://proxy?server=85.133.196.70&port=8443&secret=104462821249bd7ac519130220c25d09
 tg://proxy?server=195.10.227.48&port=443&secret=5ec23bf5a3e0af6002eedf02a9577237
+tg://proxy?server=94.183.203.127&port=443&secret=8ab657a7dc20c566dec2da8c37fca122
 tg://proxy?server=85.133.219.17&port=8443&secret=104462821249bd7ac519130220c25d09
 tg://proxy?server=62.60.223.70&port=8080&secret=104462821249bd7ac519130220c25d09
 tg://proxy?server=62.60.223.125&port=8443&secret=104462821249bd7ac519130220c25d09
