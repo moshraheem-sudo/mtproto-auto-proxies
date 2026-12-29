@@ -15,5 +15,6 @@ tg://proxy?server=85.133.196.105&port=8443&secret=104462821249bd7ac519130220c25d
 tg://proxy?server=91.107.150.42&port=8443&secret=79e344818749bd7ac519130220c25d09
 tg://proxy?server=62.60.184.202&port=8880&secret=104462821249bd7ac519130220c25d09
 tg://proxy?server=85.133.199.135&port=8443&secret=104462821249bd7ac519130220c25d09
+tg://proxy?server=banoo.khooorshid.co.uk&port=2096&secret=79e344818749bd7ac519130220c25d09
 tg://proxy?server=62.60.184.151&port=2053&secret=79e344818749bd7ac519130220c25d09
 tg://proxy?server=62.60.184.13&port=8880&secret=104462821249bd7ac519130220c25d09
